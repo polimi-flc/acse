@@ -540,7 +540,7 @@ t_instruction *genSGTI(
 /** Add a new SGTIU instruction at the end of the instruction list of the
  *  specified program. At runtime, an SGTIU instruction sets the destination
  *  register to 1 if the value in the source register is greater than a constant
- *  (src1 >= immediate).
+ *  (src1 > immediate).
  *  Otherwise, the destination register is set to zero.
  *    The source register and the constant are assumed to be unsigned.
  *  @param program   The program where the instruction will be added.
@@ -707,7 +707,7 @@ t_instruction *genBGTU(
 t_instruction *genBLE(
     t_program *program, t_regID rs1, t_regID rs2, t_label *label);
 
-/** Add a new BLE instruction at the end of the instruction list of the
+/** Add a new BLEU instruction at the end of the instruction list of the
  *  specified program. At runtime, a BLE instruction branches to the given
  *  label if and only if the value in the first source register is lesser or
  *  equal than the value in the second source register (src1 <= src2).
@@ -757,7 +757,7 @@ t_instruction *genLA(t_program *program, t_regID rd, t_label *label);
 t_instruction *genLW(
     t_program *program, t_regID rd, int immediate, t_regID rs1);
 
-/** Add a new LW instruction at the end of the instruction list of the
+/** Add a new SW instruction at the end of the instruction list of the
  *  specified program. At runtime, a LW instruction stores the 32-bit word
  *  contained in the second source register to memory.
  *  The destination address is specified by the first source register, plus an
@@ -845,8 +845,7 @@ t_regID genLoadArrayElement(t_program *program, t_symbol *array, t_regID rIdx);
 void genStoreRegisterToArrayElement(
     t_program *program, t_symbol *array, t_regID rIdx, t_regID rVal);
 
-/** Generate instructions that store the content of a register into an array
- * element.
+/** Generate instructions that store a constant into an array element.
  * @param program The program where the array belongs.
  * @param array   The symbol object that refers to the array.
  * @param rIdx    The identifier of the register that will contain the index
